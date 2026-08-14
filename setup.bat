@@ -1,9 +1,9 @@
 @echo off
 cd /d "%~dp0"
-title Internal Management Tool - Full Setup
+title Embedded Management Tool - Full Setup
 
 echo ============================================
-^|  Internal Management Tool - Full Setup       ^|
+^|  Embedded Management Tool - Full Setup       ^|
 ^|  Make sure PostgreSQL and Node.js are ready.  ^|
 ============================================
 echo.

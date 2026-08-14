@@ -3,7 +3,7 @@ cd /d "%~dp0"
 title Frontend Setup
 
 echo ====================================
-echo  Frontend Setup - Internal Management Tool
+echo  Frontend Setup - Embedded Management Tool
 echo ====================================
 echo.
 

@@ -3,7 +3,7 @@ cd /d "%~dp0"
 title Backend Setup
 
 echo ====================================
-echo  Backend Setup - Internal Management Tool
+echo  Backend Setup - Embedded Management Tool
 echo ====================================
 echo.
 
@@ -58,7 +58,8 @@ echo.
 echo Before running, make sure to:
 echo   1. Edit backend\.env with your PostgreSQL credentials
 echo   2. Create the database: createdb internal
-echo   3. Run: python init_db.py  (to initialize tables)
+echo   3. Run: python init_db.py   (to initialize tables)
+echo   4. Run: python run_migration.py   (to apply migrations)
 echo.
 echo To start the backend:
 echo   cd backend
