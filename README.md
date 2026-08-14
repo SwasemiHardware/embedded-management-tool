@@ -85,29 +85,54 @@ npm install
 
 ## Configure & Initialize the Database
 
-1. Start PostgreSQL, then create the database:
+There are two ways to set up the database.
+
+### Option A — SQL files (recommended, no Python needed)
+
+1. Start PostgreSQL, then from `backend/` create the database + app user:
 
    ```bash
-   createdb internal
+   # Linux/macOS
+   psql -U postgres -h localhost -d postgres -v ON_ERROR_STOP=1 -f db_setup.sql
+
+   # Windows
+   "C:\Program Files\PostgreSQL\18\bin\psql.exe" -U postgres -h localhost -d postgres -v ON_ERROR_STOP=1 -f db_setup.sql
    ```
 
-2. Edit `backend/.env` — set at minimum:
+   Edit `backend/db_setup.sql` first and change `emt_user`'s password (`change_this_password`).
+
+2. Apply the complete schema (all 15 tables + seed data, idempotent):
+
+   ```bash
+   # Linux/macOS
+   psql -U emt_user -h localhost -d internal -v ON_ERROR_STOP=1 -f schema.sql
+
+   # Windows
+   "C:\Program Files\PostgreSQL\18\bin\psql.exe" -U emt_user -h localhost -d internal -v ON_ERROR_STOP=1 -f schema.sql
+   ```
+
+   (If you don't create the `emt_user`, just use `-U postgres`.)
+
+3. Set `backend/.env` to match:
 
    ```
-   DATABASE_URL=postgresql+asyncpg://USER:PASSWORD@localhost:5432/internal
+   DATABASE_URL=postgresql+asyncpg://emt_user:change_this_password@localhost:5432/internal
    JWT_SECRET=some-long-random-string
    ```
 
-3. Initialize tables and run migrations:
+### Option B — Python scripts
 
-   ```bash
-   cd backend
-   source venv/bin/activate        # Windows: venv\Scripts\activate
-   python init_db.py               # core tables + enums
-   python run_migration.py         # applies backend/migrations/*.sql
-   ```
+```bash
+cd backend
+source venv/bin/activate        # Windows: venv\Scripts\activate
+python init_db.py               # core tables + enums
+python run_migration.py         # applies backend/migrations/*.sql
+```
 
-   Optional seeds: `python init_vendors.py`, `python init_boms.py`
+Optional seeds: `python init_vendors.py`, `python init_boms.py`
+
+> `schema.sql` is the complete, current schema (superset of `init_db.py` + all migrations).
+> It is idempotent — safe to run repeatedly.
 
 ## Run the App
 

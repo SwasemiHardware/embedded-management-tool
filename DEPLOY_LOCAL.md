@@ -47,12 +47,32 @@ Chromium, copies `.env.example` to `.env`, and installs frontend npm packages.
 
 ---
 
-## 4. Create the database
+## 4. Set up the database
 
-Start PostgreSQL, then:
+Start PostgreSQL, then run the SQL files in `backend/` (faster than the old
+Python init) — both are idempotent and create everything:
 
 ```bash
-createdb internal
+cd backend
+
+# (Optional) create the app role + database — edit db_setup.sql and change
+# the emt_user password first
+psql -U postgres -h localhost -d postgres -v ON_ERROR_STOP=1 -f db_setup.sql
+
+# Apply the complete schema: all 15 tables + seed data
+psql -U emt_user -h localhost -d internal -v ON_ERROR_STOP=1 -f schema.sql
+```
+
+> On Windows use the full path, e.g.
+> `"C:\Program Files\PostgreSQL\18\bin\psql.exe"`.
+> If you skipped `db_setup.sql`, just run `schema.sql` with your own user:
+> `psql -U postgres -h localhost -d internal -f schema.sql` (create the
+> `internal` database first with `createdb internal`).
+
+Alternatively, the Python route still works:
+```bash
+python init_db.py          # creates core tables + enums
+python run_migration.py    # applies all migrations in backend/migrations/
 ```
 
 ---
@@ -70,7 +90,10 @@ Replace `USER`/`PASSWORD` with your PostgreSQL credentials.
 
 ---
 
-## 6. Initialize tables + migrations
+## 6. Database done?
+
+If you used `schema.sql` in step 4, **the database is already complete** — skip
+this step. Only use the Python route if you skipped the SQL files:
 
 ```bash
 cd backend
