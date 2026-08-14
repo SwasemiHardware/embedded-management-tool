@@ -45,7 +45,15 @@ else
     echo "[5/6] .env already exists, skipping."
 fi
 
-echo "[6/6] Backend setup complete."
+echo "[6/6] Setting up database (create DB + apply schema.sql)..."
+python setup_db.py
+if [ $? -ne 0 ]; then
+    echo "  WARNING: database setup incomplete."
+    echo "  Make sure PostgreSQL is running and backend/.env has the correct DATABASE_URL."
+    echo "  Re-run: cd backend && source venv/bin/activate && python setup_db.py"
+fi
+
+echo "[7/7] Backend setup complete."
 cd ..
 
 echo ""
@@ -69,14 +77,10 @@ echo "  Setup complete!"
 echo "============================================"
 echo ""
 echo "Next steps:"
-echo "  1. Create the database:"
-echo "       createdb internal"
-echo "  2. Edit backend/.env with your PostgreSQL credentials"
-echo "  3. Initialize tables + migrations:"
-echo "       cd backend && source venv/bin/activate"
-echo "       python init_db.py && python run_migration.py"
-echo "  4. Start backend:  cd backend && source venv/bin/activate && uvicorn main:app --port 8000"
-echo "  5. Start frontend: cd frontend && npm run dev"
+echo "  1. Edit backend/.env with your PostgreSQL credentials"
+echo "     (setup_db.py already created the database and applied schema.sql)"
+echo "  2. Start backend:  cd backend && source venv/bin/activate && uvicorn main:app --port 8000"
+echo "  3. Start frontend: cd frontend && npm run dev"
 echo ""
 echo "  Frontend: http://localhost:5173"
 echo "  Backend:  http://localhost:8000"

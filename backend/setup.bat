@@ -43,11 +43,22 @@ echo.
 
 REM --- 5. Setup .env if not exists ---
 if not exist ".env" (
-    echo [5/5] Creating .env from template... Please edit .env with your database credentials.
+    echo [5/6] Creating .env from template... Please edit .env with your database credentials.
     copy .env.example .env >nul
     echo IMPORTANT: Open backend\.env and set your DATABASE_URL and JWT_SECRET.
 ) else (
-    echo [5/5] .env already exists, skipping.
+    echo [5/6] .env already exists, skipping.
+)
+echo.
+
+REM --- 6. Set up database (create DB + apply schema.sql) ---
+echo [6/6] Setting up database...
+python setup_db.py
+if %errorlevel% neq 0 (
+    echo.
+    echo WARNING: Database setup did not fully complete.
+    echo          Make sure PostgreSQL is running and backend\.env has the correct DATABASE_URL.
+    echo          Re-run: cd backend ^&^& venv\Scripts\activate ^&^& python setup_db.py
 )
 echo.
 
@@ -57,9 +68,7 @@ echo ====================================
 echo.
 echo Before running, make sure to:
 echo   1. Edit backend\.env with your PostgreSQL credentials
-echo   2. Create the database: createdb internal
-echo   3. Run: python init_db.py   (to initialize tables)
-echo   4. Run: python run_migration.py   (to apply migrations)
+echo   2. If database setup above failed, run: python setup_db.py
 echo.
 echo To start the backend:
 echo   cd backend

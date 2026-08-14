@@ -39,10 +39,9 @@ echo ============================================
 echo.
 echo Next steps:
 echo   1. Edit backend\.env with your database credentials
-echo   2. Create the PostgreSQL database: createdb internal
-echo   3. Initialize the database: cd backend ^&^& venv\Scripts\activate ^&^& python init_db.py
-echo   4. Start backend:  cd backend ^&^& venv\Scripts\activate ^&^& uvicorn main:app --reload --port 8000
-echo   5. Start frontend: cd frontend ^&^& npm run dev
+echo      (setup_db.py already created the database and applied schema.sql)
+echo   2. Start backend:  cd backend ^&^& venv\Scripts\activate ^&^& uvicorn main:app --reload --port 8000
+echo   3. Start frontend: cd frontend ^&^& npm run dev
 echo.
 echo Default frontend: http://localhost:5173
 echo Default backend:  http://localhost:8000
