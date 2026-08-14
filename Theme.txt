@@ -1,0 +1,30 @@
+1. The Visual Language: "The Laboratory"
+You want a look that feels structured, technical, and precise.
+
+Primary Color: Slate or Zinc (Dark Grays). It’s easy on the eyes for long periods.
+
+Accent Color: Indigo or Electric Blue. Use this only for primary actions (Submit, Add Component) and active states.
+
+Alert Colors (Critical): * Emerald/Green: Stock OK.
+
+Amber/Yellow: Reorder soon (Warning).
+
+Rose/Red: Out of Stock (Critical).
+
+Border Radius: Low (rounded-sm or rounded-md). Sharp corners feel more "engineered" and professional than bubbly, rounded corners.
+
+2. Layout & Density (The "Real" Factor)
+Consumer apps use "White Space" to look clean. Engineering apps use "Density" to look efficient.
+
+Dense Tables: Use py-1 or py-2 on table cells. Engineers want to see 20+ components on a single screen without scrolling.
+
+Monospace Accents: Use a monospace font (like JetBrains Mono or Fira Code) for Package Names, MPNs (On-Package Numbers), and Designators. It makes them stand out from the UI labels and looks like code/firmware.
+
+Sidebar-Centric: A fixed left sidebar for navigation is essential so they can switch between "Inventory," "BOM," and "Project Files" instantly.
+
+3. Dark Mode vs. Light Mode
+Hardware engineers are split. Half love "Dark Mode" (looks like a code editor), half love "Light Mode" (looks like a printed datasheet).
+
+Recommendation: Since you're using Tailwind, implement System Preference-based dark mode.
+
+Dark Mode Palette: Background bg-slate-950, Surfaces bg-slate-900, Borders border-slate-800.

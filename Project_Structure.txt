@@ -1,0 +1,193 @@
+EMBEDDED MANAGEMENT TOOL — PROJECT STRUCTURE
+===============================================
+A BOM (Bill of Materials) & Inventory management system for hardware/electronics.
+Built with FastAPI (Python) + React (Vite) + PostgreSQL.
+
+├── APIs/                            # External distributor API integrations
+│   ├── __init__.py
+│   ├── componentClass.py            # Component data model for API results
+│   ├── digikeyApi.py                # DigiKey product search API wrapper
+│   ├── element14Api.py              # Element14 / Farnell API wrapper
+│   ├── globalFunctions.py           # Shared helper functions for API calls
+│   ├── main.py                      # Unified API entry / orchestration
+│   ├── mouserApi.py                 # Mouser product search API wrapper
+│   ├── searchComponentInShopClass.py# Cross-shop component search logic
+│   └── tmeApi.py                    # TME (Transfer Multisort Elektronik) API wrapper
+│
+├── backend/                         # FastAPI Python backend
+│   ├── core/
+│   │   └── jwt_utils.py             # JWT token generation & verification
+│   ├── database/
+│   │   └── postgres_db.py           # Async DB engine & session factory (asyncpg)
+│   ├── migrations/
+│   │   ├── 001_add_display_code.sql
+│   │   ├── 002_add_person_name.sql
+│   │   ├── 003_create_products.sql
+│   │   ├── 004_add_part_link.sql
+│   │   ├── 005_add_vendor_pricing_tiers.sql
+│   │   ├── 006_add_txn_vendor_price.sql
+│   │   ├── 007_add_vendor_datasheet_url.sql
+│   │   ├── 008_unique_bom_product.sql
+│   │   ├── 009_allow_multiple_boms_per_product.sql
+│   │   ├── 010_add_bom_item_dnm.sql
+│   │   └── 011_add_bom_item_type_name.sql
+│   ├── routes/
+│   │   ├── __init__.py
+│   │   ├── attributes.py            # CRUD for custom attribute definitions
+│   │   ├── auth.py                  # Login/register/logout
+│   │   ├── boms.py                  # BOM CRUD + BOM items management
+│   │   ├── component_files.py       # File uploads for components
+│   │   ├── component_types.py       # Component type definitions
+│   │   ├── components.py            # Component CRUD (type_id, attributes JSONB)
+│   │   ├── export.py                # CSV & XLSX export (inventory + BOM)
+│   │   ├── inventory_transactions.py# Stock in/out/adjustment logging
+│   │   ├── products.py              # Product CRUD + file attachments
+│   │   ├── scraper.py               # Web scraping: price fetch (httpx + Playwright)
+│   │   ├── scraper_worker.py        # Standalone Playwright subprocess (Cloudflare bypass)
+│   │   ├── type_attributes.py       # Link attributes to component types
+│   │   └── vendors.py               # Vendor CRUD + component-vendor pricing
+│   ├── Security/
+│   │   └── current_user.py          # Dependency injection for current user
+│   ├── uploads/
+│   │   └── products/                # Uploaded product files (by product UUID)
+│   ├── .env                         # DB credentials, JWT secret, SMTP config
+│   ├── check_attributes.py          # Utility to audit component attributes
+│   ├── check_datasheets.py          # Check/validate datasheet URLs
+│   ├── check_robu_ds.py             # Check Robu.in datasheet availability
+│   ├── check_robu_ds2.py            # Alternate Robu.in datasheet checker
+│   ├── check_sunrom.py              # Check Sunrom.com datasheet availability
+│   ├── find_sunrom.py               # Search Sunrom.com for components
+│   ├── init_boms.py                 # Seed BOM data
+│   ├── init_db.py                   # Database table initialization
+│   ├── init_vendors.py              # DB schema init (vendors table DDL)
+│   ├── main.py                      # FastAPI app entry point, CORS, router mounts
+│   ├── requirements.txt             # Python dependencies
+│   └── run_migration.py             # Run SQL migration files
+│
+├── frontend/                        # React + Vite frontend
+│   ├── public/
+│   │   ├── favicon.svg
+│   │   └── icons.svg
+│   ├── src/
+│   │   ├── assets/
+│   │   │   ├── hero.png
+│   │   │   ├── login_bg.png
+│   │   │   └── logo.png
+│   │   ├── components/
+│   │   │   ├── auth/
+│   │   │   │   ├── LoginPage.jsx
+│   │   │   │   └── ProtectedRoute.jsx
+│   │   │   ├── dashboard/
+│   │   │   │   ├── components/
+│   │   │   │   │   ├── AddComponentDrawer.jsx   # Slide-out drawer for add/edit component
+│   │   │   │   │   ├── ComponentList.jsx        # Reusable component table (inventory/BOM)
+│   │   │   │   │   ├── ComponentTypeGrid.jsx    # Grid of component type cards
+│   │   │   │   │   ├── CreateTypeForm.jsx       # Create/edit component type schema
+│   │   │   │   │   ├── DesignatorInput.jsx      # Reference designator input helper
+│   │   │   │   │   └── SchemaDrawer.jsx         # Slide-out for type schema builder
+│   │   │   │   ├── Layout/
+│   │   │   │   │   └── MainLayout.jsx           # App shell: sidebar + header + content
+│   │   │   │   └── pages/
+│   │   │   │       ├── BomPage.jsx              # BOM list & detail view
+│   │   │   │       ├── ComponentDetailPage.jsx  # Single component: specs, vendors, history
+│   │   │   │       ├── DashboardPage.jsx        # Home dashboard with summary stats
+│   │   │   │       ├── InventoryPage.jsx        # Full inventory table with filters
+│   │   │   │       ├── ProductsPage.jsx         # Product CRUD management
+│   │   │   │       ├── StockLedgerPage.jsx      # Transaction history for all components
+│   │   │   │       └── VendorsPage.jsx          # Vendor list & management
+│   │   │   └── ToastContainer.jsx    # Toast notification display component
+│   │   ├── hooks/
+│   │   │   ├── auth/
+│   │   │   │   ├── useLogin.jsx
+│   │   │   │   ├── useLogout.jsx
+│   │   │   │   └── useUser.jsx
+│   │   │   ├── useApi.jsx            # Centralized API call hook with auth
+│   │   │   ├── useComponentTypes.jsx # Fetch component types
+│   │   │   ├── useHardwareStore.jsx  # Global state (Zustand-like)
+│   │   │   └── useToastContext.jsx   # Toast notification context hook
+│   │   ├── state/
+│   │   │   ├── atoms.jsx             # Recoil atoms for shared state
+│   │   │   ├── ThemeContext.jsx       # Theme provider (Slate + Indigo)
+│   │   │   ├── ToastContext.jsx       # Toast notification context
+│   │   │   └── toastContext.js        # Toast state management helpers
+│   │   ├── App.jsx                   # Root component with router
+│   │   ├── index.css                 # Tailwind imports + global styles
+│   │   └── main.jsx                  # App entry point (ReactDOM.createRoot)
+│   ├── .gitignore
+│   ├── eslint.config.js
+│   ├── index.html                    # Vite HTML entry
+│   ├── package.json
+│   ├── postcss.config.js
+│   ├── tailwind.config.js
+│   └── vite.config.js
+│
+├── .editorconfig                    # Editor settings
+├── .vscode/
+│   └── settings.json                # VS Code workspace settings
+├── By Default values.txt            # Placeholder for default field specs
+├── products.txt                     # Requirements notes for BOM/product fields
+├── RunCommand.txt                   # How to start backend & frontend
+├── Theme.txt                        # UI theming guidelines (Slate + Indigo palette)
+└── Project_Structure.txt            # This file
+
+SETUP REQUIREMENTS (for new developers)
+=======================================
+
+1. SYSTEM PREREQUISITES
+   - Python 3.14+
+   - Node.js 18+ / npm
+   - PostgreSQL 15+ (running on localhost:5432)
+   - Git
+
+2. BACKEND SETUP
+   cd backend
+   python -m venv .venv
+   .venv\Scripts\activate
+   pip install -r requirements.txt
+   playwright install chromium          # Downloads ~300MB Chromium for web scraping
+   playwright install-deps              # (Linux only) system deps for Playwright
+
+   # Configure environment
+   copy .env.example .env              # Edit DATABASE_URL, JWT_SECRET, etc.
+   # DATABASE_URL example:
+   # postgresql+asyncpg://postgres:password@localhost:5432/internal
+
+   # Run database migrations
+   python run_migration.py
+
+   # Start server
+   uvicorn main:app --reload --port 8000
+   # App runs at http://localhost:8000/docs
+
+3. FRONTEND SETUP
+   cd frontend
+   npm install
+   npm run dev
+   # App runs at http://localhost:5173
+
+4. DATABASE SETUP
+   - Ensure PostgreSQL is running
+   - Create database: CREATE DATABASE internal;
+   - Update DATABASE_URL in backend/.env
+   - Backend auto-creates tables on first startup via init scripts
+
+5. WEB SCRAPING (optional, for auto price updates)
+   - Playwright browsers are auto-detected:
+       Windows: %USERPROFILE%\AppData\Local\ms-playwright
+       Custom:  set PLAYWRIGHT_BROWSERS_PATH=D:\path\to\browsers
+   - On login, app auto-triggers POST /scraper/bulk-update
+   - Blue progress bar appears in header while scraping runs
+   - Individual "Fetch Price" button on component detail page
+
+6. MIGRATION FILES (run in order via run_migration.py)
+   001_add_display_code.sql
+   002_add_person_name.sql
+   003_create_products.sql
+   004_add_part_link.sql
+   005_add_vendor_pricing_tiers.sql
+   006_add_txn_vendor_price.sql
+   007_add_vendor_datasheet_url.sql
+   008_unique_bom_product.sql
+   009_allow_multiple_boms_per_product.sql
+   010_add_bom_item_dnm.sql
+   011_add_bom_item_type_name.sql

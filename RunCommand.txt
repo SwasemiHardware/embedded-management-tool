@@ -1,0 +1,21 @@
+// BACKEND
+path : backend/
+setup  : pip install -r requirements.txt && playwright install chromium
+run    : uvicorn main:app --reload --port 8000
+url    : http://localhost:8000/docs
+
+// FRONTEND
+path : frontend/
+setup  : npm install
+run    : npm run dev
+url    : http://localhost:5173
+
+// DATABASE
+engine : PostgreSQL (localhost:5432)
+db     : internal
+migrate: python run_migration.py  (from backend/)
+
+// AUTO PRICE UPDATE (triggers on login)
+- Blue loading bar in header while scraping
+- POST /scraper/bulk-update starts background price sync
+- GET  /scraper/bulk-update/status polls progress

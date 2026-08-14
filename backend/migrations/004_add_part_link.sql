@@ -1,0 +1,2 @@
+ALTER TABLE component_vendors
+ADD COLUMN IF NOT EXISTS part_link VARCHAR(500);

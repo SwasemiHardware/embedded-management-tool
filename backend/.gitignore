@@ -1,0 +1,4 @@
+# App data lives only on local disk — these folders must never be committed/pushed
+/uploads/
+/altium_uploads/
+/doc_uploads/
